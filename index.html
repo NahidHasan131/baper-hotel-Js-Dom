@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baper Bank</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-black text-white">
+
+    <section class="w-10/12 lg:w-9/12 mx-auto mt-15 lg:mt-24 space-y-10">
+
+        <h2 class="lg:text-4xl text-2xl text-center font-semibold mb-15">Welcome!! to <span class="text-green-500">Baper Bank</span></h2>
+    
+        <!-- Bank Output -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="p-8 bg-green-500/75 rounded-xl">
+                <h3 class="text-2xl">Deposit</h3>
+                <h2 class="text-4xl">$ <span id="deposit-amount">0.0</span></h2>
+            </div>
+            <div class="p-8 bg-red-500/75 rounded-xl">
+                <h3 class="text-2xl">Withdraw</h3>
+                <h2 class="text-4xl">$ <span id="withdraw-amount">0.0</span></h2>
+            </div>
+            <div class="p-8 bg-yellow-500/75 rounded-xl">
+                <h3 class="text-2xl">Balance</h3>
+                <h2 class="text-4xl">$ <span id="balance-amount">3400</span></h2>
+            </div>  
+        </div>
+
+        <!-- Bank Input -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-gray-900 rounded-xl px-6 py-10">
+                <label for="deposit-input" class="block mb-2 text-2xl font-bold">Please Deposit</label>
+                <input type="number" id="deposit-input" class="w-full p-2 bg-gray-100 text-black rounded placeholder:text-gray-400 mb-3" placeholder="$ Add Some Money">              
+                <button id="deposit-btn" class="py-3 px-5 bg-green-400/75 hover:bg-green-700 font-semibold rounded-lg">Deposit</button>
+            </div>
+            <div class="bg-gray-900 rounded-xl px-6 py-10">
+                <label for="withdraw-input" class="block mb-2 text-2xl font-bold">Please Withdraw</label>
+                <input type="number" id="withdraw-input" class="w-full p-2 bg-gray-100 text-black rounded placeholder:text-gray-400 mb-3" placeholder="$ get Some Money"> 
+                <button id="withdraw-btn" class="py-3 px-5 bg-red-500/75 hover:bg-red-700 font-semibold rounded-lg">Withdraw</button>
+            </div>
+        </div>
+        
+
+    </section>
+    
+    <script>
+        //Display Output
+        const depositAmount = document.getElementById('deposit-amount');
+        const withdrawAmount = document.getElementById('withdraw-amount');
+        const balanceAmount = document.getElementById('balance-amount');
+
+        //Deposit input
+        const depositInput = document.getElementById('deposit-input');
+        const depositBtn = document.getElementById('deposit-btn');
+
+        //Deposit output
+        const withdrawInput = document.getElementById('withdraw-input');
+        const withdrawBtn = document.getElementById('withdraw-btn');
+
+
+        //deposit
+        depositBtn.addEventListener('click', ()=>{
+            const depositValue = parseFloat(depositInput.value);
+            const currentDeposit = parseFloat(depositAmount.textContent);
+            const currentBalance = parseFloat(balanceAmount.textContent);
+            if(isNaN(depositValue) || (depositValue) <= 0){
+                alert("Please Enter a valid deposit amount.")
+                return;
+            }
+
+            depositAmount.textContent = ( currentDeposit + depositValue).toFixed(2);
+            balanceAmount.textContent = (currentBalance + depositValue).toFixed(2);
+
+            // depositValue = '';
+            depositInput.value = '';
+        });
+
+        //withdraw
+        withdrawBtn.addEventListener('click', ()=>{
+            const withdrawValue = parseFloat(withdrawInput.value);
+            const currentWithdraw = parseFloat(withdrawAmount.textContent);
+            const currentBalance = parseFloat(balanceAmount.textContent);
+
+            if(isNaN(withdrawValue) || (withdrawValue)<=0){
+                alert("Please Enter a valid deposit amount.")
+                return;
+            }
+
+            if(withdrawValue > currentBalance){
+                alert("Insufficient Amount!")
+                return;
+            }
+
+            withdrawAmount.textContent = (currentWithdraw + withdrawValue).toFixed(2);
+            balanceAmount.textContent = (currentBalance - withdrawValue).toFixed(2);
+
+            withdrawInput.value = '';
+        });
+
+
+        
+
+    </script>
+</body>
+</html>
